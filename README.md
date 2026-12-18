@@ -57,7 +57,7 @@ The configuration is applied by the controller while idle, between CPU requests.
    * `seq` next-line accesses, `strd` accesses repeating the last line stride, `newl` accesses to a new line, `wr` writes, `wmiss` writes that miss even with 4 ways.
 2. **Decision tree** (`rtl/tuner_model.vh`, generated): 46 comparators on these counts → one of 14 presets. It runs one cycle after the window ends, from registered features.
 3. **Hysteresis**: a new preset is applied after it wins 2 windows in a row (a way flush is not free).
-4. **Way sizing / power gating**: the shadow directory gives, every window, the extra misses 1 way or 2 ways would have had (`m1 − m4`, `m2 − m4`). These are smoothed over about 8 windows. For a PLRU preset the way count is capped: it shrinks when the smaller size would cost at most 0.75 extra misses per window, and grows when the current size costs more than 2 (or one window shows 8 or more). The gap between the two thresholds keeps a workload that sits near one threshold from switching back and forth. Ways above the cap are flushed and power-gated (`way_power_en`). Without this step the tree alone almost never switched ways off.
+4. **Way sizing / power gating**: the shadow directory gives, every window, the extra misses 1 way or 2 ways would have had (`m1 − m4`, `m2 − m4`). These are smoothed over about 8 windows. For a PLRU preset the way count is capped: it shrinks when the smaller size would cost at most 0.75 extra misses per window, and grows when the current size costs more than 2 (or one window shows 8 or more). The gap between the two thresholds keeps a workload that sits near one threshold from switching back and forth. Ways above the cap are flushed and power-gated (`way_power_en`).
 5. **Preset ROM** → `cfg`:
 
 | Id | Preset | Id | Preset |
@@ -121,15 +121,7 @@ Energy-delay product: **−34.4%**. The "best fixed preset" column needs to know
 | `cache_controller`, 4-way reconfigurable (1 KB) | 4,083 (344) | 2,370 | 0 | **+0.598 ns** | +0.091 ns | 98 mW / 29 mW |
 | `top_mem_sys` (cache + `workload_tuner` + 64 KB memory) | 3,674 (344) | 3,448 | 16 | **+0.399 ns** | +0.139 ns | 90 mW / 20 mW |
 
-Reports: `reports/impl_2026-12-04/` (reproduce them with `vivado -mode batch -source reports/impl_2026-12-04/impl.tcl -tclargs <out_dir> cache_controller`, and again with `top_mem_sys`). Earlier numbers in this README came from synthesis estimates only; after routing the first v2 cache missed 100 MHz by 0.45 ns (tag-array read, compare and data-RAM write in one cycle), fixed by the registered tag compare above with no change in cycle counts.
-
-Earlier synthesis-only estimates, before routing (kept for comparison):
-
-| Block | LUTs (of which LUT-RAM) | FFs | WNS (synth) |
-| :--- | ---: | ---: | ---: |
-| original 2-way cache (512 B) | 2,179 | 5,217 | +2.51 ns |
-| `cache_controller`, 4-way reconfigurable (1 KB) | 3,717 (344) | 2,352 | +0.56 ns |
-| `workload_tuner` (UMON directory, features, tree) | 726 | 929 | +2.88 ns |
+Reports: `reports/impl_2026-12-04/` (reproduce them with `vivado -mode batch -source reports/impl_2026-12-04/impl.tcl -tclargs <out_dir> cache_controller`, and again with `top_mem_sys`).
 
 ---
 
@@ -238,21 +230,6 @@ The benchmark stops and 8 example applications run in turn, about 5 s each (a fu
 Over all 8 apps (board testbench): **−36.9% cycles, −52.6% energy**.
 
 OLED: line 1 = application, line 2 = configuration in use (`4W`/`2W`/`1W` ways; `LRU`/`FIF`/`RND`/`BIP` replacement; `WB`/`WT` + `A`/`N` = write-back/through + allocate/no-allocate; `--`/`NL`/`ST` prefetch; `BY` bypass), line 3 = hit rate and cycles per access, line 4 = energy per access and the number of configuration changes. LD1–LD4 = ways powered on, LD5 = tuner in AUTO, LD6/LD7 = miss/hit activity.
-
-Suggested demo script:
-1. SW[2:0] = 6, SW[4] = 0 (baseline): the configuration stays `4W LRU WBA --`, all four way LEDs on. Note cycles and energy per app.
-2. SW[4] = 1 (AUTO): within a fraction of a second line 2 changes per application, the way LEDs drop to 1 or 2 on streaming and loop apps, and cycles/energy per access fall.
-3. SW[3] = 1 holds the current application; **BTNR** steps to the next one. Flip SW[4] on a held app to compare baseline and AUTO side by side.
-4. SW[2:0] back to 0: the benchmark restarts and must show PASS 5/5 again.
-
----
-
-## Known limits
-
-* Training programs are synthetic. For a specific ASIC, record traces of its real software (same `(we, addr)` format as `sim/workload_trace.csv`), add them to the generator in `train_tuner.py`, and retrain.
-* Energy weights are assumptions (see above), not measured silicon numbers.
-* Window size (32), hysteresis (2 windows), way-sizing thresholds (0.75 / 2 extra misses per window, smoothing over about 8 windows) and the preset list are design choices; a preset is a fixed combination, so the tree picks among 14 combinations rather than setting each knob separately.
-* Very short phases (under about 100 accesses) end before the tuner has adapted; a short phase that starts right after the ways were reduced runs slower until the cap grows back (one window).
 
 ## License
 This project is open-source and available under the [MIT License](LICENSE).
