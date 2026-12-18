@@ -1,0 +1,7 @@
+Workload,Accesses,Hits,Misses,Writebacks,HitRatePct,AMAT
+Sequential Sweep,128,127,1,0,99.22,3.46
+Strided Sweep,64,31,33,25,48.44,26.62
+Conflict / Thrashing,33,0,33,31,0.00,64.06
+Random Access,500,63,437,166,12.60,37.90
+Streaming Scan,512,498,14,14,97.27,5.65
+Aliased Arrays,832,191,641,193,22.96,28.86

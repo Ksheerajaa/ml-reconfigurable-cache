@@ -1,0 +1,12 @@
+Workload,Accesses,Hits,Misses,Writebacks,HitRatePct,AMAT,Cycles,Energy
+Sequential Sweep,128,112,16,0,87.50,7.36,942,1350.7
+Strided Sweep,64,16,48,40,25.00,37.31,2388,4151.8
+Conflict / Thrashing,33,0,33,30,0.00,51.06,1685,2986.7
+Random Access,500,26,474,169,5.20,31.37,15686,26613.7
+Streaming Scan,512,509,3,2,99.41,5.90,3021,5812.4
+Aliased Arrays,832,64,768,241,7.69,35.82,29805,52068.1
+Small Loop,384,376,8,8,97.92,4.12,1581,1415.6
+Stride-64B Scan,256,253,3,1,98.83,23.11,5916,10654.3
+Memset Stream,512,384,128,119,75.00,16.36,8376,15639.5
+Table + Sparse Writes,576,300,276,196,52.08,21.05,12123,19698.5
+Large Cyclic Loop,384,372,12,3,96.88,23.39,8982,16203.6

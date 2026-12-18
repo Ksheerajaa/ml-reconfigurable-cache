@@ -1,0 +1,48 @@
+Collecting oracle labels from 400 traces on 11 processes ...
+  20514 windows; label histogram:
+    preset  0 4w PLRU WB (baseline)           13496
+    preset  1 2w PLRU WB                       1113
+    preset  2 1w direct-mapped                  392
+    preset  3 4w BIP                            666
+    preset  4 2w BIP                            330
+    preset  5 4w next-line prefetch             528
+    preset  6 1w next-line + bypass             668
+    preset  7 4w stride prefetch                320
+    preset  8 1w WT+NWA next-line + bypass       26
+    preset  9 4w random                         294
+    preset 10 4w FIFO                           449
+    preset 11 2w next-line prefetch             220
+    preset 12 4w no-write-allocate             1805
+    preset 13 1w stride prefetch                207
+  cost  depth 4 leaf 10:  12 nodes, validation cycles  -7.46%, energy  -2.94%  (score 1.8961)
+  cost  depth 4 leaf 30:  11 nodes, validation cycles  -7.50%, energy  -2.98%  (score 1.8952)
+  cost  depth 4 leaf 60:  11 nodes, validation cycles  -7.54%, energy  -3.01%  (score 1.8945)
+  cost  depth 5 leaf 10:  24 nodes, validation cycles -14.33%, energy -13.46%  (score 1.7221)
+  cost  depth 5 leaf 30:  20 nodes, validation cycles -14.55%, energy -13.63%  (score 1.7182)
+  cost  depth 5 leaf 60:  19 nodes, validation cycles -14.52%, energy -13.63%  (score 1.7184)
+  cost  depth 6 leaf 10:  47 nodes, validation cycles -13.63%, energy -13.42%  (score 1.7295)
+  cost  depth 6 leaf 30:  37 nodes, validation cycles -14.48%, energy -15.60%  (score 1.6992)
+  cost  depth 6 leaf 60:  30 nodes, validation cycles -15.39%, energy -15.89%  (score 1.6872)
+  cost  depth 7 leaf 10:  67 nodes, validation cycles -14.81%, energy -16.09%  (score 1.6910)
+  cost  depth 7 leaf 30:  57 nodes, validation cycles -15.25%, energy -16.82%  (score 1.6793)
+  cost  depth 7 leaf 60:  38 nodes, validation cycles -16.15%, energy -17.08%  (score 1.6677)
+  cost  depth 8 leaf 10: 107 nodes, validation cycles -15.28%, energy -17.02%  (score 1.6769)
+  cost  depth 8 leaf 30:  71 nodes, validation cycles -15.29%, energy -17.57%  (score 1.6715)
+  cost  depth 8 leaf 60:  46 nodes, validation cycles -15.96%, energy -17.35%  (score 1.6668)
+  class depth 4 leaf 10:   9 nodes, validation cycles  -6.70%, energy -15.45%  (score 1.7784)
+  class depth 4 leaf 30:   9 nodes, validation cycles  -6.69%, energy -15.44%  (score 1.7787)
+  class depth 4 leaf 60:   8 nodes, validation cycles  -6.70%, energy -15.45%  (score 1.7784)
+  class depth 5 leaf 10:  23 nodes, validation cycles  -5.86%, energy -14.74%  (score 1.7940)
+  class depth 5 leaf 30:  19 nodes, validation cycles  -5.85%, energy -14.74%  (score 1.7940)
+  class depth 5 leaf 60:  18 nodes, validation cycles  -5.79%, energy -14.63%  (score 1.7958)
+  class depth 6 leaf 10:  41 nodes, validation cycles  -7.77%, energy -17.35%  (score 1.7487)
+  class depth 6 leaf 30:  32 nodes, validation cycles  -7.24%, energy -17.46%  (score 1.7531)
+  class depth 6 leaf 60:  27 nodes, validation cycles  -8.05%, energy -17.65%  (score 1.7430)
+  class depth 7 leaf 10:  66 nodes, validation cycles  -7.72%, energy -16.00%  (score 1.7628)
+  class depth 7 leaf 30:  49 nodes, validation cycles  -6.59%, energy -14.60%  (score 1.7880)
+  class depth 7 leaf 60:  36 nodes, validation cycles  -8.72%, energy -15.87%  (score 1.7541)
+  class depth 8 leaf 10:  96 nodes, validation cycles  -6.14%, energy -12.90%  (score 1.8096)
+  class depth 8 leaf 30:  61 nodes, validation cycles  -6.63%, energy -14.07%  (score 1.7930)
+  class depth 8 leaf 60:  44 nodes, validation cycles  -8.37%, energy -14.87%  (score 1.7675)
+Selected cost tree, depth 8, min_samples_leaf 60, 46 comparators
+Wrote rtl/tuner_model.vh and scripts/ml/tuner_model.json
