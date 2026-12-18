@@ -10,8 +10,6 @@ A synthesizable cache controller whose **associativity, replacement policy, writ
 
 On the testbench's 11 workloads (XSIM), the tuner cuts total cycles by **16.5%**, energy by **21.5%** and energy-delay product by **34.4%** compared with a fixed 4-way LRU write-back cache. On the ZedBoard demo (8 example applications, board testbench) it cuts time by **36.9%** and energy by **52.6%**. The design meets **100 MHz** after place and route.
 
-**Paper:** [paper/reconfig_cache_ieee.pdf](paper/reconfig_cache_ieee.pdf) (IEEE conference format)
-
 **Authors:** Ksheeraja, Keshav Adya, Shrirang Pai (Dept. of Electronics and Telecommunication Engineering, RV College of Engineering)
 
 ---
@@ -168,7 +166,6 @@ Earlier synthesis-only estimates, before routing (kept for comparison):
 │       ├── train_data_*.npz   # cached oracle labels (delete or use --recollect to regenerate)
 │       └── compare_modes.py   # baseline vs auto (vs best fixed preset) table + plot
 ├── docs/previous_decision_unit_plan.md   # earlier plan, kept for reference
-├── paper/                     # IEEE paper: reconfig_cache_ieee.pdf, LaTeX source (.tex) and its figure
 ├── reports/                   # implementation reports (impl_2026-12-04/ = latest post-route, zedboard/ = board build)
 ├── bitstream/zedboard_top.bit # ready-to-program ZedBoard bitstream
 ├── sim/                       # metrics CSVs, plots, workload trace (logs and waveforms are regenerated, not committed)
@@ -256,15 +253,6 @@ Suggested demo script:
 * Energy weights are assumptions (see above), not measured silicon numbers.
 * Window size (32), hysteresis (2 windows), way-sizing thresholds (0.75 / 2 extra misses per window, smoothing over about 8 windows) and the preset list are design choices; a preset is a fixed combination, so the tree picks among 14 combinations rather than setting each knob separately.
 * Very short phases (under about 100 accesses) end before the tuner has adapted; a short phase that starts right after the ways were reduced runs slower until the cap grows back (one window).
-
-## Citation
-
-If you use this work, please cite the paper in `paper/`:
-
-```
-Ksheeraja, K. Adya, S. Pai, "A Run-Time Reconfigurable Cache Controller with a Learned Hardware
-Workload Tuner for Joint Performance and Energy Optimization," RV College of Engineering, 2026.
-```
 
 ## License
 This project is open-source and available under the [MIT License](LICENSE).
